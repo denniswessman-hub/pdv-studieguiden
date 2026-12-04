@@ -89,7 +89,7 @@ function render(focus=false){
  const m=modules.find(x=>"modul/"+x.id===path);
  if(m){lastModule=m.id;persist();view=modulePage(m);title=m.name;nav="moduler";}
  }
- if(!view){const pages={oversikt:[homepage,"Översikt"],moduler:[modulesPage,"Studiemoduler"],filmer:[filmsPage,"Filmrummet"],sjalvtest:[quizPage,"Självtest"],kallor:[sourcesPage,"Källor"],kursdagar:[prepPage,"Utbildningsdagarna"]};const item=pages[path]||pages.oversikt;view=item[0]();title=item[1];if(item===pages.oversikt||path==="kursdagar")nav="oversikt";}
+ if(!view){const pages={oversikt:[homepage,"Översikt"],moduler:[modulesPage,"Studiemoduler"],filmer:[filmsPage,"Filmrummet"],sjalvtest:[quizPage,"Självtest"],kallor:[sourcesPage,"Källor"],kursdagar:[prepPage,"Utbildningsdagarna"]};const item=Object.hasOwn(pages,path)?pages[path]:pages.oversikt;view=item[0]();title=item[1];if(item===pages.oversikt||path==="kursdagar")nav="oversikt";}
  host.innerHTML=view;
  document.title=title+" · PDV-studieguiden";
  document.querySelectorAll("nav a").forEach(a=>{if(a.hash==="#"+nav)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current");});
